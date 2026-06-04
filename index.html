@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolo Suisse | Общественная платформа</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Kolo Suisse">
+      <span class="brand-mark">K</span>
+      <span>Kolo Suisse</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#join">Участие</a>
+      <a href="#vote">Голосование</a>
+      <a href="#forum">Общение</a>
+      <a href="#pollbot">Опросы</a>
+      <a href="#media">СМИ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/community-hero.png" alt="Публичная гражданская встреча в швейцарском городе">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Швейцария · Украинцы · Status S</p>
+        <h1>Публичный счетчик участия и платформа доверия</h1>
+        <p class="lead">Прозрачная регистрация, взнос от 100 CHF, голосования, темы сообщества и краткая аналитика новостей для формирования позитивного общественного мнения.</p>
+        <div class="counter">
+          <span id="memberCount">70 000</span>
+          <small>участников в публичном счетчике</small>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#join">Принять участие</a>
+          <a class="button secondary" href="#media">Посмотреть аналитику</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band status-grid" aria-label="Показатели платформы">
+      <div>
+        <span id="paidTotal">7 000 000 CHF</span>
+        <small>подтверждено взносами</small>
+      </div>
+      <div>
+        <span id="registeredTotal">46 120</span>
+        <small>анкет с нуждами и предложениями</small>
+      </div>
+      <div>
+        <span id="publicTotal">8 430</span>
+        <small>публичных видео-визиток</small>
+      </div>
+      <div>
+        <span id="refundTotal">0 CHF</span>
+        <small>возвраты после аннулирования</small>
+      </div>
+    </section>
+
+    <section id="join" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Регистрация и оплата</p>
+        <h2>Три варианта участия</h2>
+      </div>
+
+      <div class="plans" role="tablist" aria-label="Варианты участия">
+        <button class="plan active" type="button" data-plan="donation">
+          <span>Оплата без регистрации</span>
+          <strong>от 100 CHF</strong>
+          <small>Стандартная благотворительная история для Швейцарии.</small>
+        </button>
+        <button class="plan" type="button" data-plan="questionnaire">
+          <span>Анкета + взнос</span>
+          <strong>100 CHF</strong>
+          <small>Нужды, потребности, предложения и контактные данные.</small>
+        </button>
+        <button class="plan" type="button" data-plan="public">
+          <span>Анкета + видео</span>
+          <strong>100 CHF</strong>
+          <small>Для людей, готовых быть публичными и работать на местах.</small>
+        </button>
+      </div>
+
+      <div class="workspace two-column">
+        <form id="joinForm" class="panel" autocomplete="on">
+          <h3>Оформление участия</h3>
+          <label>
+            Имя и фамилия
+            <input name="name" required placeholder="Например: Olena Ivanenko">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="name@example.ch">
+          </label>
+          <label>
+            Кантон
+            <select name="canton">
+              <option>Zurich</option>
+              <option>Bern</option>
+              <option>Vaud</option>
+              <option>Geneva</option>
+              <option>Basel-Stadt</option>
+              <option>Ticino</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Сумма, CHF
+            <input type="number" name="amount" min="100" step="10" value="100">
+          </label>
+          <label class="conditional" data-for="questionnaire public">
+            Нужды и потребности
+            <textarea name="needs" rows="3" placeholder="Жилье, работа, образование, интеграция, правовая помощь"></textarea>
+          </label>
+          <label class="conditional" data-for="questionnaire public">
+            Предложения и компетенции
+            <textarea name="offers" rows="3" placeholder="Чем вы можете помочь сообществу"></textarea>
+          </label>
+          <label class="conditional" data-for="public">
+            Ссылка на видео-визитку
+            <input name="video" placeholder="https://...">
+          </label>
+          <label class="check">
+            <input type="checkbox" name="terms" required>
+            <span>Принимаю условия сотрудничества и процедуру аннулирования с возвратом.</span>
+          </label>
+          <button class="button primary" type="submit">Оплатить и получить ID</button>
+        </form>
+
+        <aside class="panel">
+          <h3>Последний идентификатор</h3>
+          <div class="id-box" id="issuedId">KOLO-70000</div>
+          <p class="muted">После успешного взноса система выдает уникальный ID. Он нужен для авторизации и голосования.</p>
+          <div class="divider"></div>
+          <h3>Аннулирование</h3>
+          <label>
+            ID регистрации
+            <input id="cancelId" placeholder="KOLO-70001">
+          </label>
+          <label>
+            Причина
+            <select id="cancelReason">
+              <option>Не соблюдены условия сотрудничества</option>
+              <option>Запрос участника</option>
+              <option>Ошибка платежа</option>
+            </select>
+          </label>
+          <button class="button danger" id="cancelButton" type="button">Аннулировать и вернуть</button>
+          <ul class="activity" id="activityLog" aria-live="polite"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vote" class="section split-band">
+      <div class="section-heading">
+        <p class="eyebrow">Авторизация</p>
+        <h2>Голосование после входа по ID</h2>
+      </div>
+      <div class="workspace two-column">
+        <div class="panel">
+          <h3>Вход участника</h3>
+          <label>
+            Ваш ID
+            <input id="loginId" placeholder="KOLO-70001">
+          </label>
+          <button class="button secondary" id="loginButton" type="button">Авторизоваться</button>
+          <p id="authState" class="muted">Статус: не авторизован.</p>
+        </div>
+        <div class="panel">
+          <h3>Текущее голосование</h3>
+          <p>Поддержать создание кантональных координационных групп?</p>
+          <div class="vote-options">
+            <button type="button" data-vote="yes">Да</button>
+            <button type="button" data-vote="no">Нет</button>
+            <button type="button" data-vote="skip">Не компетентен</button>
+          </div>
+          <div class="bars" id="voteBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="forum" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Коммуникация</p>
+        <h2>Площадка для общения и новых тем</h2>
+      </div>
+      <div class="workspace two-column">
+        <form id="topicForm" class="panel">
+          <h3>Добавить тему</h3>
+          <label>
+            Название
+            <input name="title" required placeholder="Работа в кантоне Vaud">
+          </label>
+          <label>
+            Категория
+            <select name="category">
+              <option>Работа</option>
+              <option>Жилье</option>
+              <option>Интеграция</option>
+              <option>Образование</option>
+              <option>Право</option>
+            </select>
+          </label>
+          <label>
+            Сообщение
+            <textarea name="body" rows="4" required placeholder="Коротко опишите вопрос или предложение"></textarea>
+          </label>
+          <button class="button primary" type="submit">Опубликовать тему</button>
+        </form>
+        <div class="panel">
+          <h3>Темы сообщества</h3>
+          <div id="topics" class="topics"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pollbot" class="section split-band">
+      <div class="section-heading">
+        <p class="eyebrow">Бот-конструктор</p>
+        <h2>Опросы на разные темы</h2>
+      </div>
+      <div class="workspace two-column">
+        <form id="pollForm" class="panel">
+          <h3>Создать опрос</h3>
+          <label>
+            Вопрос
+            <input name="question" required placeholder="Какая поддержка сейчас приоритетна?">
+          </label>
+          <label>
+            Режим ответов
+            <select name="mode">
+              <option value="standard">Да / Нет / Не компетентен</option>
+              <option value="context">Ответы по контексту вопроса</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Собрать варианты</button>
+        </form>
+        <div class="panel">
+          <h3>Черновик опроса</h3>
+          <div id="pollPreview" class="poll-preview muted">Введите вопрос, чтобы бот предложил варианты ответов.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Медиа-мониторинг</p>
+        <h2>Краткая аналитика новостной повестки</h2>
+      </div>
+      <div class="media-grid">
+        <article class="panel">
+          <h3>СМИ Швейцарии: украинцы и Status S</h3>
+          <p class="sentiment positive">Тон: осторожно-позитивный</p>
+          <ul>
+            <li>Интеграция и занятость остаются ключевыми темами.</li>
+            <li>Региональные различия по жилью требуют локальных программ.</li>
+            <li>Публичные истории участников повышают доверие к инициативе.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Мировые СМИ: краткий обзор</h3>
+          <p class="sentiment neutral">Тон: смешанный</p>
+          <ul>
+            <li>Основной фокус: безопасность, экономика помощи, долгосрочная интеграция.</li>
+            <li>Нужны короткие объяснения с проверяемыми цифрами.</li>
+            <li>Лучший формат автоконтента: дайджесты, интервью, ответы на частые вопросы.</li>
+          </ul>
+        </article>
+        <article class="panel social-panel">
+          <h3>Социальные сети и автопостинг</h3>
+          <div class="socials">
+            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://t.me" target="_blank" rel="noreferrer">Telegram</a>
+          </div>
+          <button class="button secondary" id="postButton" type="button">Сформировать автопост</button>
+          <pre id="postDraft" aria-live="polite"></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Kolo Suisse</span>
+    <span>Прототип общественной платформы · платежи, возвраты и СМИ-интеграции требуют backend-подключения</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
